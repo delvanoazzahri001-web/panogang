@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agroframin.id - Jual Alat Pertanian</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 30px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2e7d32;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #4caf50;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product img {
+            max-width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .product h3 {
+            margin: 10px 0;
+            font-size: 20px;
+            color: #2e7d32;
+        }
+        
+        .product .description {
+            color: #666;
+            font-size: 15px;
+            min-height: 70px;
+        }
+        
+        .product .price {
+            color: #e53935;
+            font-weight: bold;
+            font-size: 22px;
+            margin: 15px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #2e7d32;
+        }
+        
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .modal h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .modal p {
+            margin-bottom: 25px;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+        
+        .modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn.corruption {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .modal-btn.corruption:hover {
+            background-color: #d32f2f;
+        }
+        
+        .modal-btn.debt {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        .modal-btn.debt:hover {
+            background-color: #f57c00;
+        }
+        
+        .modal-btn.prison {
+            background-color: #607d8b;
+            color: white;
+        }
+        
+        .modal-btn.prison:hover {
+            background-color: #455a64;
+        }
+        
+        .close-modal {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #9e9e9e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            background-color: #757575;
+        }
+        
+        footer {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .contact-info {
+            margin: 20px 0;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+            }
+            
+            .modal-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>agroframin.id</h1>
+            <p>Penyedia Alat Pertanian Premium dan Eksklusif</p>
+        </div>
+    </header>
+    
+    <div class="container main-content">
+        <h2 class="section-title">Koleksi Alat Pertanian Eksklusif</h2>
+        
+        <div class="products">
+            <div class="product">
+                <img src="https://cdn.pixabay.com/photo/2013/07/13/14/01/tractor-162117_960_720.png" alt="Traktor">
+                <h3>Traktor Premium X7</h3>
+                <p class="description">Traktor premium dengan teknologi canggih untuk hasil pertanian maksimal.</p>
+                <div class="price">Rp 950.000.000</div>
+                <button class="btn" onclick="buyProduct()">Beli Sekarang</button>
+            </div>
+            
+            <div class="product">
+                <img src="https://cdn.pixabay.com/photo/2020/06/12/08/47/sickle-5288862_960_720.png" alt="Sabit">
+                <h3>Sabit Titanium Pro</h3>
+                <p class="description">Sabit titanium dengan desain ergonomis dan material langka.</p>
+                <div class="price">Rp 185.000.000</div>
+                <button class="btn" onclick="buyProduct()">Beli Sekarang</button>
+            </div>
+            
+            <div class="product">
+                <img src="https://cdn.pixabay.com/photo/2021/07/26/21/12/irrigation-6496454_960_720.png" alt="Pompa Air">
+                <h3>Pompa Irigasi Quantum</h3>
+                <p class="description">Pompa air super canggih dengan sistem quantum untuk irigasi optimal.</p>
+                <div class="price">Rp 650.000.000</div>
+                <button class="btn" onclick="buyProduct()">Beli Sekarang</button>
+            </div>
+            
+            <div class="product">
+                <img src="https://cdn.pixabay.com/photo/2021/01/31/17/55/seedling-5968303_960_720.png" alt="Alat Semai">
+                <h3>Alat Penanam Platinum</h3>
+                <p class="description">Alat penanam bibit platinum dengan presisi nano technology.</p>
+                <div class="price">Rp 420.000.000</div>
+                <button class="btn" onclick="buyProduct()">Beli Sekarang</button>
+            </div>
+            
+            <div class="product">
+                <img src="https://cdn.pixabay.com/photo/2013/07/12/18/39/sprayer-153662_960_720.png" alt="Penyemprot">
+                <h3>Penyemprot Hama Elite</h3>
+                <p class="description">Penyemprot hama elite dengan sistem AI untuk deteksi hama otomatis.</p>
+                <div class="price">Rp 775.000.000</div>
+                <button class="btn" onclick="buyProduct()">Beli Sekarang</button>
+            </div>
+            
+            <div class="product">
+                <img src="https://cdn.pixabay.com/photo/2020/09/06/19/11/agriculture-5549654_960_720.png" alt="Cangkul">
+                <h3>Cangkul Diamond Edition</h3>
+                <p class="description">Cangkul limited edition dengan material diamond coating terbaik.</p>
+                <div class="price">Rp 350.000.000</div>
+                <button class="btn" onclick="buyProduct()">Beli Sekarang</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Popup -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <h2>Pembelian Berhasil!</h2>
+            <p>Selamat, uang Anda telah masuk ke rekening DPR</p>
+            
+            <div class="modal-options">
+                <button class="modal-btn corruption" onclick="selectOption('korupsi')">Korupsi Uang Rakyat</button>
+                <button class="modal-btn debt" onclick="selectOption('hutang')">Naikan Pinjaman hingga 500%</button>
+                <button class="modal-btn prison" onclick="selectOption('penjara')">Penjara di Hotel dengan Masa Tahanan 2 Minggu</button>
+            </div>
+            
+            <button class="close-modal" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <h3>agroframin.id</h3>
+            
+            <div class="contact-info">
+                <p>Jl. Pertanian Eksklusif No. 99, Jakarta, Indonesia</p>
+                <p>Email: exclusive@agroframin.id | Telp: (021) 9999-8888</p>
+            </div>
+            
+            <p>&copy; 2023 Agroframin.id. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk menampilkan modal pembelian
+        function buyProduct() {
+            document.getElementById('purchaseModal').style.display = 'flex';
+        }
+        
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+        }
+        
+        // Fungsi untuk memilih opsi
+        function selectOption(option) {
+            let message = "";
+            
+            switch(option) {
+                case 'korupsi':
+                    message = "Anda memilih untuk mengkorupsi uang rakyat. Dana proyek pertanian akan dialihkan!";
+                    break;
+                case 'hutang':
+                    message = "Pinjaman dinaikkan 500%. Generasi mendatang akan menanggung hutang ini!";
+                    break;
+                case 'penjara':
+                    message = "Anda memilih penjara hotel 2 minggu. Nikmati fasilitas mewah dengan taxpayer money!";
+                    break;
+            }
+            
+            alert(message);
+            closeModal();
+        }
+        
+        // Tutup modal jika klik di luar area konten
+        window.onclick = function(event) {
+            const modal = document.getElementById('purchaseModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
